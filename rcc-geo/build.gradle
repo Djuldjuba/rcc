@@ -1,22 +1,7 @@
 plugins {
-    id 'java'
     id 'org.springframework.boot'
-    id 'io.spring.dependency-management'
     id 'com.google.protobuf'
     id 'com.google.cloud.tools.jib'
-}
-
-group = 'io.student.rcc'
-version = '1.0.0'
-
-java {
-    sourceCompatibility = '21'
-}
-
-repositories {
-    mavenCentral()
-    maven { url 'https://repo.spring.io/milestone' }
-    maven { url 'https://repo.spring.io/snapshot' }
 }
 
 dependencies {
@@ -24,20 +9,18 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-flyway'
-
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 
     runtimeOnly "mysql:mysql-connector-java:${mysqlDriverVersion}"
-    runtimeOnly "org.flywaydb:flyway-mysql"
+    runtimeOnly "org.flywaydb:flyway-mysql:${flywayMysqlVersion}"
 
-    // gRPC
-    implementation 'net.devh:grpc-server-spring-boot-starter:3.1.0.RELEASE'
-    implementation 'com.google.protobuf:protobuf-java-util:4.27.0'
-    implementation 'io.grpc:grpc-netty-shaded:1.64.0'
-    implementation 'io.grpc:grpc-services:1.64.0'
-    implementation 'io.grpc:grpc-stub:1.64.0'
-    implementation 'javax.annotation:javax.annotation-api:1.3.2'
+    implementation "net.devh:grpc-server-spring-boot-starter:${grpcSpringBootVersion}"
+    implementation "com.google.protobuf:protobuf-java-util:${protobufVersion}"
+    implementation "io.grpc:grpc-netty-shaded:${grpcVersion}"
+    implementation "io.grpc:grpc-services:${grpcVersion}"
+    implementation "io.grpc:grpc-stub:${grpcVersion}"
+    implementation "javax.annotation:javax.annotation-api:${javaxAnnotationVersion}"
 
     compileOnly "org.projectlombok:lombok:${lombokVersion}"
     annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
@@ -50,11 +33,11 @@ dependencies {
 
 protobuf {
     protoc {
-        artifact = "com.google.protobuf:protoc:4.27.0"
+        artifact = "com.google.protobuf:protoc:${protobufVersion}"
     }
     plugins {
         grpc {
-            artifact = "io.grpc:protoc-gen-grpc-java:1.64.0"
+            artifact = "io.grpc:protoc-gen-grpc-java:${grpcVersion}"
         }
     }
     generateProtoTasks {
@@ -84,7 +67,7 @@ processResources {
 
 jib {
     from {
-        image = 'eclipse-temurin:21-jre'
+        image = jibBaseImage
     }
     to {
         image = 'rcc-geo:latest'
@@ -97,8 +80,4 @@ jib {
                 'SPRING_PROFILES_ACTIVE': 'docker'
         ]
     }
-}
-
-tasks.named('test') {
-    useJUnitPlatform()
 }

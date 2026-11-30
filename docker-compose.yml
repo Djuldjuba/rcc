@@ -262,6 +262,8 @@ services:
       - KEEP_HISTORY_LATEST=25
     ports:
       - "5050:5050"
+    volumes:
+      - allure-projects:/app/projects
     networks:
       - rcc-net
 
@@ -317,6 +319,7 @@ volumes:
   rcc-volume:
   selenoid-video:
   selenoid-logs:
+  allure-projects:
 
 networks:
   rcc-net:
