@@ -4,34 +4,41 @@ plugins {
 }
 
 ext {
-    junitVersion             = '5.14.1'
-    allureVersion            = '2.32.0'
-    aspectJVersion           = '1.9.22'
-    selenideVersion          = '7.13.0'
-    okhttp3Version           = '5.3.2'
-    retrofitVersion          = '3.0.0'
-    logbackVersion           = '1.5.22'
-    slf4jVersion             = '2.0.17'
-    springJdbcVersion        = '6.2.12'
-    springCryptoVersion      = '6.5.6'
-    p6spyVersion             = '3.9.1'
-    hibernateVersion         = '6.3.1.Final'
-    kafkaClientsVersion      = '4.1.1'
-    springDataCommonsVersion = '3.5.5'
-    wiremockVersion          = '3.13.2'
-    fakerVersion             = '2.4.3'
-    postgresDriverVersion    = '42.7.3'
-    mysqlDriverVersion       = '8.0.33'
-    lombokVersion            = '1.18.36'
-    grpcVersion              = '1.68.1'
-    protobufVersion          = '4.28.2'
-    jakartaJaxbVersion       = '4.0.5'
-    saajVersion              = '3.0.4'
-    atomikosVersion          = '6.0.0'
+    junitVersion              = '5.14.1'
+    allureVersion             = '2.32.0'
+    aspectJVersion            = '1.9.22'
+    selenideVersion           = '7.13.0'
+    okhttp3Version            = '5.3.2'
+    retrofitVersion           = '3.0.0'
+    logbackVersion            = '1.5.22'
+    slf4jVersion              = '2.0.17'
+    springJdbcVersion         = '6.2.12'
+    springCryptoVersion       = '6.5.6'
+    p6spyVersion              = '3.9.1'
+    hibernateVersion          = '6.3.1.Final'
+    kafkaClientsVersion       = '4.1.1'
+    springDataCommonsVersion  = '3.5.5'
+    wiremockVersion           = '3.13.2'
+    fakerVersion              = '2.4.3'
+    postgresDriverVersion     = '42.7.3'
+    mysqlDriverVersion        = '8.0.33'
+    lombokVersion             = '1.18.36'
+    grpcVersion               = '1.68.1'
+    protobufVersion           = '4.28.2'
+    jakartaJaxbVersion        = '4.0.5'
+    saajVersion               = '3.0.4'
+    atomikosVersion           = '6.0.0'
     jakartaPersistenceVersion = '3.1.0'
     jakartaTransactionVersion = '2.0.1'
-    hikariVersion            = '5.0.1'
-    ashotVersion             = '1.5.4'
+    hikariVersion             = '5.0.1'
+    ashotVersion              = '1.5.4'
+    jacksonVersion            = '2.18.2'
+    commonsIoVersion          = '2.21.0'
+    jsr305Version             = '3.0.2'
+    sqlFormatterVersion       = '2.0.5'
+    simpleJndiVersion         = '0.25.0'
+    javaxAnnotationVersion    = '1.3.2'
+    jakartaAnnotationVersion  = '1.3.5'
 }
 
 repositories {
@@ -69,7 +76,7 @@ dependencies {
     testImplementation "p6spy:p6spy:${p6spyVersion}"
     testImplementation "org.hibernate.orm:hibernate-core:${hibernateVersion}"
     testImplementation "org.springframework.security:spring-security-crypto:${springCryptoVersion}"
-    testImplementation 'com.github.h-thurow:simple-jndi:0.25.0'
+    testImplementation "com.github.h-thurow:simple-jndi:${simpleJndiVersion}"
 
     testImplementation "jakarta.persistence:jakarta.persistence-api:${jakartaPersistenceVersion}"
     testImplementation "jakarta.transaction:jakarta.transaction-api:${jakartaTransactionVersion}"
@@ -82,7 +89,7 @@ dependencies {
     testImplementation "com.zaxxer:HikariCP:${hikariVersion}"
 
     agent "org.aspectj:aspectjweaver:${aspectJVersion}"
-    testImplementation platform("io.qameta.allure:allure-bom:$allureVersion")
+    testImplementation platform("io.qameta.allure:allure-bom:${allureVersion}")
     testImplementation "io.qameta.allure:allure-attachments"
     testImplementation "io.qameta.allure:allure-okhttp3"
     testImplementation("io.qameta.allure:allure-junit5") {
@@ -98,9 +105,9 @@ dependencies {
     testImplementation("net.datafaker:datafaker:${fakerVersion}") {
         exclude group: 'org.yaml'
     }
-    testImplementation 'commons-io:commons-io:2.21.0'
-    testImplementation 'com.google.code.findbugs:jsr305:3.0.2'
-    testImplementation 'com.github.vertical-blank:sql-formatter:2.0.5'
+    testImplementation "commons-io:commons-io:${commonsIoVersion}"
+    testImplementation "com.google.code.findbugs:jsr305:${jsr305Version}"
+    testImplementation "com.github.vertical-blank:sql-formatter:${sqlFormatterVersion}"
 
     testImplementation "io.grpc:grpc-api:${grpcVersion}"
     testImplementation "io.grpc:grpc-stub:${grpcVersion}"
@@ -108,7 +115,7 @@ dependencies {
     testImplementation "io.grpc:grpc-netty-shaded:${grpcVersion}"
     testImplementation "com.google.protobuf:protobuf-java:${protobufVersion}"
     testImplementation "com.google.protobuf:protobuf-java-util:${protobufVersion}"
-    testImplementation "javax.annotation:javax.annotation-api:1.3.2"
+    testImplementation "javax.annotation:javax.annotation-api:${javaxAnnotationVersion}"
 
     testImplementation "com.sun.xml.messaging.saaj:saaj-impl:${saajVersion}"
     testImplementation "jakarta.xml.bind:jakarta.xml.bind-api:${jakartaJaxbVersion}"
@@ -119,10 +126,10 @@ dependencies {
     testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
 
-    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
-    testImplementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2'
+    testImplementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+    testImplementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
 
-    compileOnly 'jakarta.annotation:jakarta.annotation-api:1.3.5'
+    compileOnly "jakarta.annotation:jakarta.annotation-api:${jakartaAnnotationVersion}"
 }
 
 protobuf {

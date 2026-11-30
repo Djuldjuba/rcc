@@ -17,7 +17,7 @@ dependencies {
     implementation "io.grpc:grpc-netty-shaded:${grpcVersion}"
     implementation "io.grpc:grpc-protobuf:${grpcVersion}"
     implementation "io.grpc:grpc-stub:${grpcVersion}"
-    compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
+    compileOnly "org.apache.tomcat:annotations-api:${tomcatAnnotationsVersion}"
 
     compileOnly "org.projectlombok:lombok:${lombokVersion}"
     annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
@@ -48,8 +48,8 @@ sourceSets {
     main {
         java {
             srcDir 'src/main/java'
-            srcDir "$buildDir/generated/source/proto/main/java"
-            srcDir "$buildDir/generated/source/proto/main/grpc"
+            srcDir "${buildDir}/generated/source/proto/main/java"
+            srcDir "${buildDir}/generated/source/proto/main/grpc"
         }
     }
 }

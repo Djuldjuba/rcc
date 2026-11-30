@@ -29,7 +29,7 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testImplementation 'org.springframework.security:spring-security-test'
-    testImplementation 'com.h2database:h2'
+    testRuntimeOnly 'com.h2database:h2'
 }
 
 protobuf {
@@ -52,8 +52,8 @@ sourceSets {
     main {
         java {
             srcDir 'src/main/java'
-            srcDir "$buildDir/generated/source/proto/main/java"
-            srcDir "$buildDir/generated/source/proto/main/grpc"
+            srcDir "${buildDir}/generated/source/proto/main/java"
+            srcDir "${buildDir}/generated/source/proto/main/grpc"
         }
     }
 }

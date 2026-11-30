@@ -199,18 +199,6 @@ npm ci
 npm run dev
 ```
 
-Фронт будет доступен: [http://localhost:3000](http://localhost:3000)
-
-Конфигурация (`.env`):
-
-```dotenv
-VITE_AUTH_URL=http://localhost:9000
-VITE_API_URL=http://localhost:8085
-VITE_FRONT_HOST=localhost
-VITE_FRONT_URL=http://localhost:3000
-VITE_CLIENT_ID=client
-```
-
 ### 4. Проверка
 
 | Сервис        | URL                                                                 |
@@ -218,7 +206,6 @@ VITE_CLIENT_ID=client
 | Frontend      | http://localhost:3000                                               |
 | Gateway       | http://localhost:8085                                               |
 | Auth          | http://localhost:9000                                               |
-| OpenID Config | http://localhost:9000/.well-known/openid-configuration              |
 
 GET-запросы к каталогу (artists / museums / paintings / countries) публичные.  
 Создание / изменение / удаление и работа с профилем требуют JWT.
@@ -265,8 +252,6 @@ bash docker-compose-dev.sh
 
 ```bash
 bash docker-compose-e2e.sh
-# или с указанием браузера
-bash docker-compose-e2e.sh chrome
 ```
 
 Быстрый запуск без пересборки образов:
